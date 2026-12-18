@@ -1,0 +1,2233 @@
+```html
+<!DOCTYPE html>
+<html class="scroll-smooth" lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>SMP Muhammadiyah 6 Krian | Sekolah Berkemajuan</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            color: #111c2d;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* ===== COLOR VARIABLES ===== */
+        :root {
+            --primary: #004482;
+            --primary-container: #005bac;
+            --primary-fixed-dim: #a7c8ff;
+            --secondary: #00658d;
+            --secondary-container: #2dbcfe;
+            --secondary-fixed-dim: #82cfff;
+            --tertiary: #713000;
+            --tertiary-container: #964200;
+            --tertiary-fixed: #ffdbca;
+            --tertiary-fixed-dim: #ffb68e;
+            --surface: #f9f9ff;
+            --surface-container-low: #f0f3ff;
+            --surface-container: #e7eeff;
+            --surface-container-high: #dee8ff;
+            --surface-container-lowest: #ffffff;
+            --surface-container-highest: #d8e3fb;
+            --on-surface: #111c2d;
+            --on-surface-variant: #424751;
+            --outline-variant: #c2c6d3;
+            --outline: #727783;
+            --background: #f9f9ff;
+            --on-background: #111c2d;
+            --on-primary: #ffffff;
+            --on-secondary: #ffffff;
+            --on-tertiary: #ffffff;
+            --on-error: #ffffff;
+            --error: #ba1a1a;
+        }
+        
+        /* ===== MATERIAL ICONS ===== */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        
+        /* ===== BUTTON PRIMARY ===== */
+        .btn-primary-custom {
+            background-color: var(--primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 16px;
+            font-weight: 700;
+            border: none;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-primary-custom:hover {
+            background-color: var(--primary-container);
+            color: white;
+        }
+        
+        .btn-primary-custom:active {
+            transform: scale(0.95);
+        }
+        
+        .btn-outline-white {
+            background: transparent;
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 16px;
+            font-weight: 700;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(4px);
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-outline-white:hover {
+            background: white;
+            color: var(--primary);
+        }
+        
+        /* ===== GLASS CARD ===== */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+        }
+        
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.10);
+            padding: 1rem 0.75rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .stat-card .stat-number {
+            color: var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0;
+        }
+        
+        .stat-card .stat-label {
+            color: var(--on-surface-variant);
+            font-size: 0.75rem;
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .stat-card .stat-number {
+                font-size: 2rem;
+            }
+            .stat-card .stat-label {
+                font-size: 0.875rem;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .stat-card .stat-number {
+                font-size: 2.25rem;
+            }
+            .stat-card .stat-label {
+                font-size: 1rem;
+            }
+        }
+        
+        /* ===== HERO SHADOW ===== */
+        .hero-shadow {
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* ===== HOVER LIFT ===== */
+        .hover-lift {
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+        }
+        
+        /* ===== HERO SLIDER ===== */
+        .hero-slider-container {
+            position: relative;
+            overflow: hidden;
+            min-height: 500px;
+            max-height: 900px;
+            height: 80vh;
+            padding-bottom: 0;
+        }
+        
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.2s ease-in-out;
+            visibility: hidden;
+        }
+        
+        .hero-slide.active {
+            opacity: 1;
+            visibility: visible;
+            z-index: 10;
+        }
+        
+        .hero-slide .bg-cover {
+            background-size: cover;
+            background-position: center;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .hero-overlay {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.30) 50%, rgba(0, 0, 0, 0.10) 100%);
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .hero-content .hero-tag {
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            background: rgba(45, 188, 254, 0.2);
+            backdrop-filter: blur(8px);
+            border-radius: 9999px;
+            color: var(--secondary-fixed-dim);
+            font-size: 0.75rem;
+            font-weight: 600;
+            border: 1px solid rgba(130, 207, 255, 0.3);
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-content h1 {
+            font-size: 2.5rem !important;
+            font-weight: 700 !important;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-content h2 {
+            font-size: 2.5rem !important;
+            font-weight: 700 !important;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        
+        .hero-content p {
+            font-size: 1.125rem;
+            color: #d1d5db;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+            max-width: 600px;
+        }
+        
+        @media (min-width: 768px) {
+            .hero-content h1 {
+                font-size: 3.5rem !important;
+            }
+            .hero-content h2 {
+                font-size: 3.5rem !important;
+            }
+            .hero-content p {
+                font-size: 1.25rem;
+            }
+            .hero-slider-container {
+                height: 100vh;
+                min-height: 600px;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .hero-content h1 {
+                font-size: 4rem !important;
+            }
+            .hero-content h2 {
+                font-size: 4rem !important;
+            }
+        }
+        
+        /* ===== PAGINATION DOTS ===== */
+        .pagination-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 9999px;
+            background-color: rgba(255, 255, 255, 0.4);
+            border: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .pagination-dot.active {
+            background-color: white !important;
+            width: 32px !important;
+        }
+        
+        /* ===== NAVIGATION ===== */
+        .navbar-custom {
+            background: rgba(249, 249, 255, 0.9);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(194, 198, 211, 0.3);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            padding: 0.75rem 0;
+        }
+        
+        .navbar-custom.scrolled {
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-custom .brand-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary);
+            white-space: nowrap;
+        }
+        
+        @media (min-width: 768px) {
+            .navbar-custom .brand-text {
+                font-size: 1.25rem;
+            }
+        }
+        
+        .navbar-custom .nav-link-custom {
+            color: var(--on-surface-variant);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 0;
+        }
+        
+        .navbar-custom .nav-link-custom:hover {
+            color: var(--primary);
+        }
+        
+        .navbar-custom .nav-link-custom.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+        
+        .navbar-toggler {
+            border: none;
+            color: var(--on-surface);
+        }
+        
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+        
+        /* ===== SECTION TITLES ===== */
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--on-surface);
+            margin-bottom: 1rem;
+        }
+        
+        .section-title-line {
+            width: 80px;
+            height: 6px;
+            background-color: var(--primary);
+            border-radius: 9999px;
+            margin: 0 auto;
+        }
+        
+        @media (min-width: 768px) {
+            .section-title {
+                font-size: 2.25rem;
+            }
+        }
+        
+        /* ===== FEATURE CARD ===== */
+        .feature-card {
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(194, 198, 211, 0.3);
+            background: white;
+            transition: all 0.5s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            background-color: var(--primary);
+            box-shadow: 0 20px 50px rgba(0, 68, 130, 0.2);
+            transform: translateY(-4px);
+        }
+        
+        .feature-card .icon-wrapper {
+            width: 56px;
+            height: 56px;
+            background: rgba(0, 68, 130, 0.1);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover .icon-wrapper {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            transition: color 0.3s ease;
+        }
+        
+        .feature-card:hover h3 {
+            color: white;
+        }
+        
+        .feature-card p {
+            color: var(--on-surface-variant);
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+            margin-bottom: 0;
+        }
+        
+        .feature-card:hover p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* ===== ACADEMIC CARD ===== */
+        .academic-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .academic-card:hover {
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+        }
+        
+        .academic-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #e7eeff;
+        }
+        
+        .academic-card .card-body {
+            padding: 1.5rem;
+        }
+        
+        .academic-card .card-body h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .academic-card .card-body p {
+            color: var(--on-surface-variant);
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .academic-card img {
+                height: 200px;
+            }
+            .academic-card .card-body {
+                padding: 2rem;
+            }
+            .academic-card .card-body h3 {
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* ===== ACTIVITY CARD ===== */
+        .activity-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 280px;
+        }
+        
+        .activity-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        
+        .activity-card:hover img {
+            transform: scale(1.1);
+        }
+        
+        .activity-card .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 60%, transparent 100%);
+        }
+        
+        .activity-card .content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            padding: 1.5rem;
+            color: white;
+        }
+        
+        .activity-card .content h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .activity-card .content p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.875rem;
+            margin-bottom: 0;
+        }
+        
+        @media (min-width: 768px) {
+            .activity-card {
+                height: 320px;
+            }
+            .activity-card .content {
+                padding: 2rem;
+            }
+            .activity-card .content h3 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* ===== NEWS CARD ===== */
+        .news-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid rgba(194, 198, 211, 0.2);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            height: 100%;
+        }
+        
+        .news-card:hover {
+            transform: translateY(-8px);
+        }
+        
+        .news-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e7eeff;
+        }
+        
+        .news-card .news-body {
+            padding: 1.5rem;
+        }
+        
+        .news-card .news-body .badge-custom {
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            text-transform: uppercase;
+            display: inline-block;
+        }
+        
+        .news-card .news-body .badge-prestasi {
+            background: rgba(0, 68, 130, 0.1);
+            color: var(--primary);
+        }
+        
+        .news-card .news-body .badge-pendidikan {
+            background: rgba(0, 101, 141, 0.1);
+            color: var(--secondary);
+        }
+        
+        .news-card .news-body .badge-kegiatan {
+            background: rgba(151, 66, 0, 0.15);
+            color: var(--tertiary);
+        }
+        
+        .news-card .news-body .date {
+            color: var(--on-surface-variant);
+            font-size: 0.75rem;
+        }
+        
+        .news-card .news-body h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin: 0.75rem 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: var(--on-surface);
+        }
+        
+        .news-card .news-body p {
+            color: var(--on-surface-variant);
+            font-size: 0.875rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .news-card .news-body .read-more {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.875rem;
+            text-decoration: none;
+        }
+        
+        .news-card .news-body .read-more:hover {
+            text-decoration: underline;
+        }
+        
+        @media (min-width: 768px) {
+            .news-card img {
+                height: 230px;
+            }
+            .news-card .news-body {
+                padding: 2rem;
+            }
+            .news-card .news-body h3 {
+                font-size: 1.25rem;
+            }
+        }
+        
+        /* ===== GALLERY ===== */
+        .gallery-item {
+            border-radius: 16px;
+            overflow: hidden;
+            height: 240px;
+            position: relative;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-item .overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 68, 130, 0.2);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        
+        @media (min-width: 768px) {
+            .gallery-item {
+                height: 340px;
+            }
+            .gallery-item.mt-md-4 {
+                margin-top: 3rem !important;
+            }
+        }
+        
+        /* ===== TESTIMONIAL ===== */
+        .testimonial-card {
+            min-width: 280px;
+            background: var(--surface-container-low);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(194, 198, 211, 0.3);
+            flex-shrink: 0;
+            scroll-snap-align: center;
+        }
+        
+        @media (min-width: 768px) {
+            .testimonial-card {
+                min-width: 450px;
+                padding: 2.5rem;
+            }
+        }
+        
+        .testimonial-card .stars {
+            color: var(--tertiary-container);
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 2px;
+        }
+        
+        .testimonial-card .stars .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        .testimonial-card blockquote {
+            color: var(--on-surface-variant);
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            font-size: 0.875rem;
+        }
+        
+        @media (min-width: 768px) {
+            .testimonial-card blockquote {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+        }
+        
+        .testimonial-card .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 9999px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        
+        .testimonial-card .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* ===== ACHIEVEMENT ===== */
+        .achievement-card {
+            text-align: center;
+            padding: 1.5rem;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+        
+        .achievement-card:hover {
+            transform: translateY(-4px);
+        }
+        
+        .achievement-card .icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .achievement-card .icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        
+        .achievement-card h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+        
+        .achievement-card .sub {
+            font-size: 0.875rem;
+            color: var(--primary-fixed-dim);
+            margin-bottom: 0.5rem;
+        }
+        
+        .achievement-card .year {
+            color: var(--secondary-container);
+            font-weight: 700;
+        }
+        
+        /* ===== PPDB ===== */
+        .ppdb-card {
+            background: var(--primary-container);
+            color: white;
+            padding: 2rem 1.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @media (min-width: 768px) {
+            .ppdb-card {
+                padding: 3rem;
+                border-radius: 24px;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .ppdb-card {
+                padding: 5rem;
+            }
+        }
+        
+        .ppdb-card .blur-bg {
+            position: absolute;
+            top: -6rem;
+            right: -6rem;
+            width: 24rem;
+            height: 24rem;
+            background: rgba(45, 188, 254, 0.2);
+            border-radius: 9999px;
+            filter: blur(64px);
+        }
+        
+        @media (min-width: 768px) {
+            .ppdb-card .blur-bg {
+                width: 36rem;
+                height: 36rem;
+            }
+        }
+        
+        .ppdb-card h2 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .ppdb-card h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .ppdb-card h2 {
+                font-size: 3rem;
+            }
+        }
+        
+        .ppdb-card .ppdb-text {
+            color: var(--primary-fixed-dim);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        
+        @media (min-width: 768px) {
+            .ppdb-card .ppdb-text {
+                font-size: 1.125rem;
+                margin-bottom: 2.5rem;
+            }
+        }
+        
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            padding: 0.75rem 2rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            border: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .btn-white:hover {
+            background: var(--secondary-container);
+            color: white;
+        }
+        
+        @media (min-width: 768px) {
+            .btn-white {
+                padding: 1rem 2.5rem;
+                font-size: 1.25rem;
+                border-radius: 16px;
+            }
+        }
+        
+        /* ===== CONTACT ===== */
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(0, 68, 130, 0.1);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .contact-form {
+            background: var(--surface-container-low);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(194, 198, 211, 0.3);
+        }
+        
+        @media (min-width: 768px) {
+            .contact-form {
+                padding: 2.5rem;
+            }
+        }
+        
+        .contact-form .form-control {
+            border-radius: 12px;
+            border: 1px solid rgba(194, 198, 211, 0.5);
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-form .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(0, 68, 130, 0.1);
+        }
+        
+        .contact-form .form-label {
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--on-background);
+            color: rgba(255, 255, 255, 0.7);
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer .brand {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        
+        .footer .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+        }
+        
+        .footer .social-link:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .footer h4 {
+            color: #ffffff;
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer .footer-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+        
+        .footer .footer-link:hover {
+            color: #ffffff;
+            transform: translateX(4px);
+        }
+        
+        .footer .newsletter-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.6rem 0.75rem;
+            color: white;
+            font-size: 0.875rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        
+        .footer .newsletter-input::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .footer .newsletter-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(0, 68, 130, 0.3);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        
+        .footer .btn-send {
+            background: var(--primary);
+            color: white;
+            padding: 0.6rem 0.8rem;
+            border-radius: 8px;
+            border: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer .btn-send:hover {
+            background: var(--primary-container);
+            transform: scale(1.05);
+        }
+        
+        .footer .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.5rem;
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+        
+        .footer .footer-bottom p {
+            margin-bottom: 0;
+        }
+        
+        /* ===== SCROLLBAR ===== */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        /* ===== SLIDER NAV BUTTONS ===== */
+        .slider-nav-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            opacity: 0;
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 30;
+        }
+        
+        .hero-slider-container:hover .slider-nav-btn {
+            opacity: 1;
+        }
+        
+        .slider-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .slider-nav-btn {
+                width: 36px;
+                height: 36px;
+            }
+            .hero-content h1 {
+                font-size: 2rem !important;
+            }
+            .hero-content h2 {
+                font-size: 2rem !important;
+            }
+            .hero-content p {
+                font-size: 1rem;
+            }
+            .hero-slider-container {
+                min-height: 400px;
+                height: 70vh;
+            }
+            .section-title {
+                font-size: 1.5rem !important;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 1.5rem !important;
+            }
+            .hero-content h2 {
+                font-size: 1.5rem !important;
+            }
+            .hero-slider-container {
+                min-height: 350px;
+                height: 60vh;
+            }
+        }
+        
+        /* ===== RESPONSIVE TEXT UTILITY ===== */
+        .text-display-lg {
+            font-size: 2.5rem !important;
+            font-weight: 700 !important;
+        }
+        
+        @media (min-width: 768px) {
+            .text-display-lg {
+                font-size: 3.5rem !important;
+            }
+        }
+        
+        @media (min-width: 992px) {
+            .text-display-lg {
+                font-size: 4rem !important;
+            }
+        }
+        
+        /* ===== MISC ===== */
+        .bg-primary-custom {
+            background-color: var(--primary);
+        }
+        
+        .text-primary-custom {
+            color: var(--primary);
+        }
+        
+        .border-primary-custom {
+            border-color: var(--primary);
+        }
+        
+        .rounded-xl {
+            border-radius: 12px;
+        }
+        
+        .rounded-2xl {
+            border-radius: 16px;
+        }
+        
+        .text-on-surface-variant {
+            color: var(--on-surface-variant);
+        }
+        
+        .bg-surface-container-low {
+            background-color: var(--surface-container-low);
+        }
+        
+        .bg-surface-container-lowest {
+            background-color: var(--surface-container-lowest);
+        }
+        
+        .bg-surface-container-high {
+            background-color: var(--surface-container-high);
+        }
+        
+        .bg-opacity-10 {
+            --bs-bg-opacity: 0.1;
+        }
+        
+        .fw-600 {
+            font-weight: 600;
+        }
+        
+        .tracking-wider {
+            letter-spacing: 0.05em;
+        }
+        
+        .object-fit-cover {
+            object-fit: cover;
+        }
+        
+        .flex-shrink-0 {
+            flex-shrink: 0;
+        }
+        
+        .hover\:bg-primary:hover {
+            background-color: var(--primary) !important;
+        }
+        
+        .hover\:text-white:hover {
+            color: white !important;
+        }
+        
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        /* Fix untuk hero position */
+        .hero-slide .position-absolute {
+            position: absolute !important;
+        }
+        
+        .hero-slide .w-100 {
+            width: 100% !important;
+        }
+        
+        .hero-slide .h-100 {
+            height: 100% !important;
+        }
+        
+        /* ===== STAT SECTION ===== */
+        .stat-section {
+            margin-top: -2rem;
+            position: relative;
+            z-index: 20;
+        }
+        
+        @media (max-width: 768px) {
+            .stat-section {
+                margin-top: -1.5rem;
+            }
+            .stat-card {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================================ -->
+    <!-- 1. NAVIGATION -->
+    <!-- ============================================================ -->
+    <nav class="navbar navbar-expand-lg navbar-custom fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <div class="bg-primary-custom rounded-lg d-flex align-items-center justify-content-center text-white fw-bold" style="width: 36px; height: 36px; font-size: 1.25rem;">M</div>
+                <span class="brand-text">SMP Muhammadiyah 6 Krian</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="material-symbols-outlined" style="font-size: 2rem;">menu</span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+                    <li class="nav-item"><a class="nav-link nav-link-custom active" href="#">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#">Akademik</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#">Kesiswaan</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#">Berita</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#">Prestasi</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#">PPDB</a></li>
+                    <li class="nav-item">
+                        <button class="btn btn-primary-custom ms-lg-2">Login</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================ -->
+    <!-- 2. HERO SLIDER -->
+    <!-- ============================================================ -->
+    <section class="hero-slider-container" id="hero-slider" style="padding-top: 70px;">
+        
+        <!-- SLIDE 1 -->
+        <div class="hero-slide active">
+            <div class="position-absolute top-0 start-0 w-100 h-100">
+                <div class="w-100 h-100 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC3PoHtyN7-KKtyH2RGAxxoXE0BTLtP2FSj9moDfN-8ds-yJ7Z6A5eA_bkxMhm_X2-byx3fKCHj2nH0NA0s4xZLMoZhb3t2rklrkd8-PqvuzvLbfklHk6GxejnB0V0OaYNRX8VAH3HYJJLa4Jst6-1zMavyl7q3juWm3tucGvjgw4jMV7gI1vLiobgRVSfEi5RYI3pz1f3U8Kl09z1h7ljNYwCYM0wtd8QGpBE3Es2C32NjzJ6STuYG7A');"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-xl-7">
+                            <span class="hero-tag">PENDIDIKAN BERKARAKTER &amp; BERKEMAJUAN</span>
+                            <h1 class="hero-shadow">Welcome to SMP Muhammadiyah 6 Krian</h1>
+                            <p>Membentuk generasi islami yang unggul dalam prestasi, terampil dalam teknologi, dan berwawasan global di lingkungan pendidikan yang inspiratif.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-primary-custom">Explore Our School</button>
+                                <button class="btn btn-outline-white">Student Admission</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 2 -->
+        <div class="hero-slide">
+            <div class="position-absolute top-0 start-0 w-100 h-100">
+                <div class="w-100 h-100 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB3wM6jUj39Zzg-BB2OjQDBgPgwI-Y0PCFcAhSYUwupeRcEg0xpM-wjxW5x5lpG2xsdCTP0jbJrO0oy5pLP1TPYobkXgi4p6Ob4wrHJiHHV15FkFP_JuFAp75KXYLKADUrfcQB1SH1rlh9WzC2T2NcBYzT4TZk3yDzwqVlmXOcqtDDS1xGfp-Jdu0iMCCz4SQ5U1hlOWjG9a3aXb0ySmnxsWrNLjUBNcdoHMT2tW8EXVYC8UXvX5hsv8A');"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-xl-7">
+                            <span class="hero-tag">TEKNOLOGI &amp; INOVASI</span>
+                            <h2 class="hero-shadow">Fasilitas Modern untuk Masa Depan</h2>
+                            <p>Dilengkapi dengan laboratorium komputer canggih dan ruang kelas digital untuk mendukung literasi teknologi siswa di era 4.0.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-primary-custom">Lihat Fasilitas</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 3 -->
+        <div class="hero-slide">
+            <div class="position-absolute top-0 start-0 w-100 h-100">
+                <div class="w-100 h-100 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD-l6PtP7GgzYWdmpCKehw_If8XF9n3ScG4XeugKVtpn5nkTJgwSbQAmU3yt2c3mjQzdj31sMdm50AedTNL47a7Zo16mDKIP4ch9fJin2nHaTGuX_diw9dpXWWPOLJ42nNlMqkVHHB9kd4ODi9d_YH7CElP6OnTRsraTQ2ygnk7KwM2wHVUh6DahWYtTyu32saE7yZt5j2SnVf_Tw8n_-1FdSWa-qsUe7o7rlz41VzdN6LCG3SL8j9O9A');"></div>
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-8 col-xl-7">
+                            <span class="hero-tag">PRESTASI &amp; EKSTRAKURIKULER</span>
+                            <h2 class="hero-shadow">Wujudkan Bakat dan Minatmu</h2>
+                            <p>Dari robotika hingga seni, kami menyediakan wadah eksplorasi tak terbatas untuk setiap talenta unik yang dimiliki siswa kami.</p>
+                            <div class="d-flex flex-wrap gap-3">
+                                <button class="btn btn-primary-custom">Program Ekskul</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDER NAVIGATION -->
+        <button class="slider-nav-btn" id="prev-btn" style="left: 0.5rem;">
+            <span class="material-symbols-outlined" style="font-size: 1.5rem;">chevron_left</span>
+        </button>
+        <button class="slider-nav-btn" id="next-btn" style="right: 0.5rem;">
+            <span class="material-symbols-outlined" style="font-size: 1.5rem;">chevron_right</span>
+        </button>
+
+        <!-- PAGINATION DOTS -->
+        <div class="position-absolute start-50 translate-middle-x z-3 d-flex gap-2" style="bottom: 2rem;">
+            <button class="pagination-dot active" data-index="0"></button>
+            <button class="pagination-dot" data-index="1"></button>
+            <button class="pagination-dot" data-index="2"></button>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- STAT CARDS SECTION -->
+    <!-- ============================================================ -->
+    <section class="stat-section">
+        <div class="container">
+            <div class="row g-2 g-md-3">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <p class="stat-number">850+</p>
+                        <p class="stat-label">Students</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <p class="stat-number">45+</p>
+                        <p class="stat-label">Certified Teachers</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <p class="stat-number">120+</p>
+                        <p class="stat-label">Achievements</p>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card">
+                        <p class="stat-number">5k+</p>
+                        <p class="stat-label">Successful Graduates</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 3. PRINCIPAL'S WELCOME -->
+    <!-- ============================================================ -->
+    <section class="py-5 bg-white" style="padding-top: 4rem; padding-bottom: 4rem;">
+        <div class="container">
+            <div class="row align-items-center g-4 g-md-5">
+                <div class="col-md-5">
+                    <div class="position-relative">
+                        <div class="rounded-2xl overflow-hidden shadow-lg border-4 border-white" style="aspect-ratio: 4/5;">
+                            <img class="w-100 h-100 object-fit-cover" alt="Principal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaHF6bDxdBowCLdcZdg90gJRy_BOhs6WJRVGTwjRgWqAKogRmoSu7CI_haqp_cpaOBgqIF0FIispiqUySAt1UdnFphekGDQ3AEojB4_Rngjd2fEVoNjD1_xK4m3YTQaGdOMHb8mhs0ptKuovVJaMPyTb7wQJOAHQiDi0hNa-w86gfpD_P3SIoDKhViQjx_jMrr41FcBokK2aId2CdLzU9xbq4wd-bCc6KSm_vFywBCWurr-QHZVbTHCg" loading="lazy" />
+                        </div>
+                        <div class="position-absolute bottom-0 end-0 translate-middle" style="width: 8rem; height: 8rem; background: rgba(0, 91, 172, 0.2); border-radius: 9999px; filter: blur(48px); z-index: -1;"></div>
+                    </div>
+                </div>
+                <div class="col-md-7">
+                    <span class="text-primary-custom fw-semibold text-uppercase tracking-wider" style="letter-spacing: 0.05em; font-size: 0.875rem;">Kepala Sekolah</span>
+                    <h2 class="section-title text-start" style="font-size: 1.75rem;">Membangun Masa Depan Dengan Akhlaqul Karimah</h2>
+                    <p class="text-on-surface-variant" style="font-size: 1rem; line-height: 1.7;">
+                        "Selamat datang di SMP Muhammadiyah 6 Krian. Kami berkomitmen untuk menyelenggarakan pendidikan yang seimbang antara ilmu pengetahuan umum dan nilai-nilai keislaman. Di sini, setiap siswa didorong untuk menemukan potensi terbaik mereka dalam lingkungan yang mendukung, inovatif, dan penuh kasih sayang."
+                    </p>
+                    <p class="fst-italic text-on-surface-variant" style="margin-bottom: 1.5rem;">
+                        "Bersama kita wujudkan generasi yang cerdas intelektualnya, mulia budi pekertinya, dan kuat imannya."
+                    </p>
+                    <div class="mb-4">
+                        <p class="fw-bold" style="font-size: 1.125rem; margin-bottom: 0; color: var(--on-surface);">Drs. H. Ahmad Muhajir, M.Pd</p>
+                        <p class="text-primary-custom fw-medium" style="font-size: 0.875rem;">Kepala Sekolah SMPM 6 Krian</p>
+                    </div>
+                    <button class="btn border-2 border-primary-custom text-primary-custom rounded-xl fw-bold px-4 py-2 transition-all" style="background: transparent;">Read Full Message</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 4. ABOUT OUR SCHOOL -->
+    <!-- ============================================================ -->
+    <section class="py-5" style="background-color: var(--surface-container-low);">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Mengenal Lebih Dekat</h2>
+                <div class="section-title-line"></div>
+            </div>
+            <div class="row g-4 g-md-5">
+                <div class="col-md-6">
+                    <div class="bg-white p-4 p-md-5 rounded-2xl shadow-sm h-100">
+                        <div class="d-flex align-items-center justify-content-center bg-primary-custom bg-opacity-10 text-primary-custom rounded-xl" style="width: 56px; height: 56px; margin-bottom: 1.5rem;">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 2rem;">history</span>
+                        </div>
+                        <h3 class="fw-bold" style="font-size: 1.5rem; margin-bottom: 1rem;">Sejarah &amp; Filosofi</h3>
+                        <p class="text-on-surface-variant" style="line-height: 1.7;">Didirikan sejak tahun 1978, SMP Muhammadiyah 6 Krian telah melewati perjalanan panjang dalam mencerdaskan kehidupan bangsa. Berakar pada semangat pembaharuan KH. Ahmad Dahlan, kami terus bertransformasi menjadi institusi pendidikan modern tanpa meninggalkan identitas keislaman yang kuat.</p>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="bg-white p-4 p-md-5 rounded-2xl shadow-sm h-100">
+                        <div class="d-flex align-items-center justify-content-center bg-secondary bg-opacity-10 text-secondary rounded-xl" style="width: 56px; height: 56px; margin-bottom: 1.5rem;">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1; font-size: 2rem;">visibility</span>
+                        </div>
+                        <h3 class="fw-bold" style="font-size: 1.5rem; margin-bottom: 1rem;">Visi &amp; Misi</h3>
+                        <p class="text-on-surface-variant mb-3"><strong>Visi:</strong> Terwujudnya lulusan yang unggul dalam IPTEK, kokoh dalam IMTAQ, dan berwawasan lingkungan.</p>
+                        <ul class="list-unstyled text-on-surface-variant">
+                            <li class="d-flex gap-2 mb-1"><span class="text-primary-custom fw-bold">•</span> Mengembangkan budaya belajar yang kompetitif dan inovatif.</li>
+                            <li class="d-flex gap-2 mb-1"><span class="text-primary-custom fw-bold">•</span> Mengintegrasikan nilai Al-Islam dan Kemuhammadiyahan.</li>
+                            <li class="d-flex gap-2"><span class="text-primary-custom fw-bold">•</span> Menciptakan ekosistem sekolah digital yang inklusif.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-4 mt-md-5">
+                <div class="col-12">
+                    <div class="bg-primary-custom text-white p-4 p-md-5 rounded-2xl d-flex flex-wrap justify-content-around gap-4 text-center">
+                        <div class="flex-grow-1" style="min-width: 120px;">
+                            <h4 class="fw-bold" style="font-size: 1.75rem;">Integritas</h4>
+                            <p style="color: var(--primary-fixed-dim);">Kejujuran adalah pondasi utama kami.</p>
+                        </div>
+                        <div class="flex-grow-1" style="min-width: 120px;">
+                            <h4 class="fw-bold" style="font-size: 1.75rem;">Kolaborasi</h4>
+                            <p style="color: var(--primary-fixed-dim);">Bersinergi untuk mencapai tujuan bersama.</p>
+                        </div>
+                        <div class="flex-grow-1" style="min-width: 120px;">
+                            <h4 class="fw-bold" style="font-size: 1.75rem;">Inovasi</h4>
+                            <p style="color: var(--primary-fixed-dim);">Terus berkembang mengikuti zaman.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 5. WHY CHOOSE OUR SCHOOL -->
+    <!-- ============================================================ -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 768px;">
+                <h2 class="section-title">Mengapa Memilih Kami?</h2>
+                <p class="text-on-surface-variant">Keunggulan fasilitas dan program kami dirancang khusus untuk memaksimalkan potensi setiap siswa dalam berbagai aspek kehidupan.</p>
+            </div>
+            <div class="row g-3 g-md-4">
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">school</span>
+                        </div>
+                        <h3>Qualified Teachers</h3>
+                        <p>Pengajar profesional dan tersertifikasi yang berdedikasi tinggi.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">meeting_room</span>
+                        </div>
+                        <h3>Modern Classrooms</h3>
+                        <p>Ruang kelas ber-AC dengan fasilitas multimedia lengkap.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">biotech</span>
+                        </div>
+                        <h3>Science &amp; Computer Labs</h3>
+                        <p>Laboratorium modern untuk menunjang praktikum dan riset.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">mosque</span>
+                        </div>
+                        <h3>Islamic Education</h3>
+                        <p>Pembinaan karakter religius melalui kurikulum ISMUBA.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">devices</span>
+                        </div>
+                        <h3>Digital Learning</h3>
+                        <p>Integrasi E-Learning dan tablet-based learning di kelas.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">diversity_3</span>
+                        </div>
+                        <h3>Character Building</h3>
+                        <p>Program pengembangan kepemimpinan dan kemandirian.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">sports_soccer</span>
+                        </div>
+                        <h3>Extracurriculars</h3>
+                        <p>Beragam pilihan minat bakat dari seni hingga teknologi.</p>
+                    </div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">security</span>
+                        </div>
+                        <h3>Safe Environment</h3>
+                        <p>Keamanan 24 jam dan lingkungan belajar yang ramah anak.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 6. ACADEMIC PROGRAMS -->
+    <!-- ============================================================ -->
+    <section class="py-5" style="background-color: var(--surface-container-low);">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+                <div>
+                    <h2 class="section-title text-start">Program Akademik Unggulan</h2>
+                    <p class="text-on-surface-variant" style="max-width: 600px;">Kami menyusun kurikulum yang dinamis, memadukan standar nasional dengan pengayaan internasional dan nilai religius.</p>
+                </div>
+                <button class="btn btn-primary-custom px-4 py-2 rounded-xl fw-bold flex-shrink-0">Download Curriculum Guide</button>
+            </div>
+            <div class="row g-4 g-md-5">
+                <div class="col-md-6 col-lg-3">
+                    <div class="academic-card">
+                        <img alt="Student writing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMFiPWMpdrN0m9CvUnz9n83HJxuRfmjlXRgsesALXF9bgLc1Twt5ikolMAyYIAUniIQBnkmSq24fdk-CL6Z9cQ-Of3FMvr_SRlzMuNHBPmTKIbgyUykWImeXFspAvwRJAC6Qher-eQD__p2yDlueXjFjXPWgUSh7Q_vymrac2Z8x74GBcTVdK5lEKbCbbAQAaQpmQI7Z84CUj082wgXAAHZB0kucEApkmTSAv6J-NmmD8vacSdFCmNkg" loading="lazy" />
+                        <div class="card-body">
+                            <h3>Kurikulum 2013 Plus</h3>
+                            <p>Kurikulum nasional yang diperkaya dengan muatan lokal dan pembiasaan islami harian.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="academic-card">
+                        <img alt="Computer lab" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3wM6jUj39Zzg-BB2OjQDBgPgwI-Y0PCFcAhSYUwupeRcEg0xpM-wjxW5x5lpG2xsdCTP0jbJrO0oy5pLP1TPYobkXgi4p6Ob4wrHJiHHV15FkFP_JuFAp75KXYLKADUrfcQB1SH1rlh9WzC2T2NcBYzT4TZk3yDzwqVlmXOcqtDDS1xGfp-Jdu0iMCCz4SQ5U1hlOWjG9a3aXb0ySmnxsWrNLjUBNcdoHMT2tW8EXVYC8UXvX5hsv8A" loading="lazy" />
+                        <div class="card-body">
+                            <h3>Digital Class</h3>
+                            <p>Pembelajaran berbasis teknologi dengan penggunaan LMS dan perangkat digital terintegrasi.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="academic-card">
+                        <img alt="Counseling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuByB3YbrPVFBudNQZ_hGe5o5KVZXGeFCcW9A5_QozNoZm525N6q_jw7QdVuXtzi9VKuUxxn6iEw6tlrlYrd8PuVaNxusU5VyI_ZUH4NU25nqxWFcxAtg90gkvyoSfhFK7e2I0cNmXDJsB1JlOLyZnDc9ijIUrQL4x_GRBuklwpjuG2h1cx62OpJUU9DgSG6f7ssv1wvmXh6VOJgEgLtSrXru7gHHgSz9RZTwcKGOdDyoSg8-u2SLZbQ" loading="lazy" />
+                        <div class="card-body">
+                            <h3>Bimbingan Konseling</h3>
+                            <p>Pendampingan psikologis dan minat bakat secara personal untuk setiap siswa.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="academic-card">
+                        <img alt="Tahfidz" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1m9LMOukccZWDWMkVFyGVr_1AwjXDWUABiXxTpOVyBE1jLQINll9DhK8wCY9YkQZHEG5ArroWbxMfUr05w-8hSV50KKbrenmB1CgANwJbLzhegLX_sWM1lXMfnjEVJHWU69mL2KrGpOW1Ny4RDpPLBn84-udrTGwXr3-csAOcspaqQBcTiYqD6Z4f2gorsvSLX2P5OxbZW5RZJLczR41E__6y4OQSXC_UlUSqPt2spiVVBofR8RQgrg" loading="lazy" />
+                        <div class="card-body">
+                            <h3>Program Tahfidz</h3>
+                            <p>Program khusus menghafal Al-Qur'an dengan target capaian yang terukur dan sertifikasi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 7. STUDENT ACTIVITIES -->
+    <!-- ============================================================ -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Eksplorasi Minat &amp; Bakat</h2>
+                <p class="text-on-surface-variant">Wadah bagi siswa untuk berkembang di luar jam pelajaran kelas.</p>
+            </div>
+            <div class="row g-4 g-md-5">
+                <div class="col-md-4">
+                    <div class="activity-card">
+                        <img alt="Sports" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAODi9IgQVS35VSC2jCEKFP5y0_ZlEMRYDm0goLKKk_pWiUn4W37sQQ2dIdhzswqHAIP7dDJ5KVlq_PQLHs1iQUIkz8vbRTtrNO48-TRs75F9Q0quQ-e62w7nYXwHnjZf1_Wn8vRuGNRnnhWaQDOlJRTlti7QzU8Jn9_HLhwviqidPrrP6lPGFQCbGrOtY218tPx6Mc_HN_OgbLyGEEx87mM-p0ifjsLKW5PO2LKjv51CPeBgiOh7QBgg" loading="lazy" />
+                        <div class="overlay"></div>
+                        <div class="content">
+                            <h3>Sports Club</h3>
+                            <p>Futsal, Basket, Badminton, &amp; Tapak Suci.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="activity-card">
+                        <img alt="Robotics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-l6PtP7GgzYWdmpCKehw_If8XF9n3ScG4XeugKVtpn5nkTJgwSbQAmU3yt2c3mjQzdj31sMdm50AedTNL47a7Zo16mDKIP4ch9fJin2nHaTGuX_diw9dpXWWPOLJ42nNlMqkVHHB9kd4ODi9d_YH7CElP6OnTRsraTQ2ygnk7KwM2wHVUh6DahWYtTyu32saE7yZt5j2SnVf_Tw8n_-1FdSWa-qsUe7o7rlz41VzdN6LCG3SL8j9O9A" loading="lazy" />
+                        <div class="overlay"></div>
+                        <div class="content">
+                            <h3>Robotics &amp; IT</h3>
+                            <p>Pemrograman, Robotika, &amp; Desain Grafis.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="activity-card">
+                        <img alt="Scouting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhlCBDViWq9TBsg8675IzseVaFfRaMSS_ZQqDfVH4u8sFUoXi3lp5qvVTA71891LPodkkHXC71if3IZTJM4TxLspm9nR7y6kc0cdj-OIavQ32u31TB9bpI636IaL8nt_3y0rYgLWUZ-kYWLr8g3LAFrOEZ5yBBMMZrjFEmFobY7fQeNpy6JGYKbwj3SIcgeyOobG57lxPJYNSXdCSFLyb0Y0ZOitBGNx9aUX025G8UXuTYOfKNGDMEkQ" loading="lazy" />
+                        <div class="overlay"></div>
+                        <div class="content">
+                            <h3>Hizbul Wathan</h3>
+                            <p>Kepanduan, Leadership, &amp; Survival Skills.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="activity-card" style="height: 240px;">
+                        <img alt="Arts" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtAJrFY9YvLdzzeDDBHQT3xKdH0Wo_85QSS8Ikz8rgwqNiyiY8pnM0dz2LFDgacuDC0SSqV3dSJq60ZaXajI6RtKXB_VNOTIOkvEtn-sjqAzNv6gw_xNEDPCGlPWxrWYY66UJsMq6O4-kuHUmCr38SU_YzpuwfzESs_FjoONngcD6HuSSLu-jKxVy0heUBwhHUnOUrAbDjQwko8_vnbTCiGsACK5e7nafiMm0B9zlp7VprU2f5jXeHNQ" loading="lazy" />
+                        <div class="overlay"></div>
+                        <div class="content">
+                            <h3>Arts &amp; Culture</h3>
+                            <p>Seni Musik, Tari Tradisional, &amp; Teater.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="activity-card" style="height: 240px;">
+                        <img alt="Student council" src="https://lh3.googleusercontent.com/aida-public/AB6AXuABpdS69G_w7rYWjMvsX_6JCIXq_8KZoFfGWUDcQxDj9ZtP3s3aApMHLluOC0_ayCVZBpT15g7n_iqSwwrTzkRbXD-_hKuWl_eIrhwnsuxg6sodJtZzRof9VyKNCkPyTnYSVm2Kkgllj8lgv28DMIislCqsZshqN1P5in_BGfAqgomoCG81d9hcMatFyMtrtzRybAy7hwSUhvQCokthyeMPUo4Tgt2Aw2jg8o068UGhbJu4Y07iimNjDw" loading="lazy" />
+                        <div class="overlay"></div>
+                        <div class="content">
+                            <h3>Student Council (IPM)</h3>
+                            <p>Organisasi Siswa, Leadership, &amp; Social Service.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 8. LATEST NEWS -->
+    <!-- ============================================================ -->
+    <section class="py-5" style="background-color: var(--surface-container-lowest);">
+        <div class="container">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-5 gap-3">
+                <h2 class="section-title text-start">Berita &amp; Artikel Terbaru</h2>
+                <a class="text-primary-custom fw-bold d-flex align-items-center gap-2 text-decoration-none" href="#">
+                    Lihat Semua Berita <span class="material-symbols-outlined" style="font-size: 1.25rem;">arrow_forward</span>
+                </a>
+            </div>
+            <div class="row g-4 g-md-5">
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img alt="Achievement" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXuDEXwttxK3vFbOyMRUP001R4-zA5XN-iojTnCF92oYA81RAg7UZ19P1phbe6dfNS5E2_4GrhJUXfAHpBj2bQHpMxtXHtb7p-8bikyrT9zKtMd1GbdOzYmiFEncgRpzssr9P6L6_4MpEjq4dyns4eqC-cOqOpiKcplPLQv4cmWzsvrJaVrsyxdB-iAcwAS1DsSqC3FC5j8Kv4j4tszu_yT5xjatyHn8Wn2_F9psvv5WX499kp5zSP1A" loading="lazy" />
+                        <div class="news-body">
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge-custom badge-prestasi">Prestasi</span>
+                                <span class="date">12 Mei 2024</span>
+                            </div>
+                            <h3>Siswa SMPM 6 Krian Raih Medali Emas Olimpiade Sains Nasional</h3>
+                            <p>Tim robotika kami kembali menorehkan prestasi membanggakan di tingkat nasional dengan inovasi robot pembersih sampah otomatis...</p>
+                            <a class="read-more" href="#">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img alt="Smart class" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF9cndUm2Lu8suMfOXWUTO3mKZT9E27Rn82x_jBFWBXcBwnAvmdJOzY6xlZGqc07WnNVyIz-DPtj9YD7J4-b4Xg6GOfNMSI-RwPx8EpF6ti17d2Z0b-g7SX1tapbaOvnPK2G2UDGdJLnumg_3KqHQ9qRxl-ryjjWMFEmeIHjO9Bfm8aaaqBlGgiKR1Ij3hNrl8gf7exNJLY2fggxZhC0bVhtJRaZuUD7gzIFtCSrW9W2a-VRZXltoOjQ" loading="lazy" />
+                        <div class="news-body">
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge-custom badge-pendidikan">Pendidikan</span>
+                                <span class="date">08 Mei 2024</span>
+                            </div>
+                            <h3>Implementasi Smart Class: Belajar Kini Lebih Interaktif dan Seru</h3>
+                            <p>Sekolah meluncurkan platform pembelajaran digital baru yang memungkinkan orang tua memantau perkembangan anak secara real-time...</p>
+                            <a class="read-more" href="#">Read More</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="news-card">
+                        <img alt="Social service" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBI7rkTxfJZM0pxN3c8eXYxzkVq1z-DtrA2GVeoqMy7Tp2fyuFWL3OQkNFWZPm2IPlkaVzzSjZk6mvlJBm8w6pP3UehsLSVTpPx2_QDSYtClD8otPaKqaaSgD1YJ0bV4KHt4PAPHW3vCKIBtvVuKflZMihecpe3UbTcQb8yQy5laNz60yrlwJpxu0KqScyJ0Mzf2h_bmuXSnMTNLJufY1YgUIA9Dm35AHs65-bhwCWWuRWFWHV8Oo23Mg" loading="lazy" />
+                        <div class="news-body">
+                            <div class="d-flex flex-wrap gap-2 mb-3">
+                                <span class="badge-custom badge-kegiatan">Kegiatan</span>
+                                <span class="date">05 Mei 2024</span>
+                            </div>
+                            <h3>Bakti Sosial IPM: Menebar Kebaikan di Lingkungan Sekitar Sekolah</h3>
+                            <p>Dalam rangka memperingati Milad Muhammadiyah, para siswa melakukan aksi bersih lingkungan dan pembagian sembako...</p>
+                            <a class="read-more" href="#">Read More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 9. SCHOOL GALLERY -->
+    <!-- ============================================================ -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Galeri Sekolah</h2>
+                <p class="text-on-surface-variant">Momen berharga dalam perjalanan belajar mengajar kami.</p>
+            </div>
+            <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img alt="School hall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdbZLAadsNW_mXrWgvFs8iPTvgnBBqeNB8xTQyFjJTHYYpfbthTdgdYWrDbB-eYnknrPBwcPML-1_sC8bilLNLSlpr85PlhFotg7i6q3paNmMmFhw78QP_qbDVjLlRE960lFK-sb3l8xWbeglZ7Ht2AEUl6sjtgobfZFdnwVv_-llk57lkLHW3GCTH2AF0UTDF3n7zkBtRmHg_T-PwrUky2KoZfiGhaflTnz56t_8RCHLUqzMDau_byw" loading="lazy" />
+                        <div class="overlay"></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item mt-md-4">
+                        <img alt="Traditional dance" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDklVFRPi5_xU457H925pFNnZmbu5UmdvIWPvFNxO9zyKBZCinz0J-sHwwElCboEPt_t0UkctyIYayHRXYPjil0jX0yQarYg9YHjhYT3xAvM1Jv5UOUumpDrpWdS4qJ2KjkMfxRoweNpeCJutfvHNuvQKIqDWDfEpsa9wsIR2JgfifWxevqnAy9clkwqJDIz3IQdlrTqC1wxNRrZXkHrQnFJ_qpXs_cPGC_HmGw6kOJP3Z9ba2TI4FM2g" loading="lazy" />
+                        <div class="overlay"></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img alt="Library" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBolSCs6Xmc8-NhZJBoauiwL-H-l3wmc1_qtgnjZ4fysltPjZzXwPhGLBRpCwoBLr54ZllndKAtrEcHsByGo4YriGZCODEccQaVH77Oct3xS4Roz4JQ180PYI6YLLq5y1o1XtXRAnUvkupFbhNpmQjSnisdERs5bO0bi6bGE9Q249uEVYcXMuzhHGS5RWTDiB-woQ505hujAkJA1j_Te6o4wsFWlH7FDhig71h9CYo-nS9WsnbJprPpA" loading="lazy" />
+                        <div class="overlay"></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item mt-md-4">
+                        <img alt="Canteen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqLgIdZFJ2KFO9APEb7vmseU9OmYwjAm6ujbCY3i0l9pXkcE1zYdD0zIheMEkhuaEjo_QSOraoAC7cL7u0W1xpyUr0sbvgIFGk4D7Qydr0BdVnayEQD9QHm-p29JZ7ucAT-p5a8wcWmZS74UxJiwmcuaRa3SQoR02QDJydaZVBmxHuKy4eLcZgzmZoe5DlYtE4hH1oQ1ei1uvhggTuonulZWN1Xec45hj7InTxvReL6A5e7bTREL_JYQ" loading="lazy" />
+                        <div class="overlay"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 10. ACHIEVEMENTS -->
+    <!-- ============================================================ -->
+    <section class="py-5" style="background-color: var(--primary);">
+        <div class="container text-white">
+            <div class="text-center mb-5">
+                <h2 class="section-title text-white">Papan Penghargaan</h2>
+                <p style="color: var(--primary-fixed-dim);">Kebanggaan kami atas dedikasi dan kerja keras para siswa.</p>
+            </div>
+            <div class="row g-3 g-md-4">
+                <div class="col-6 col-md-3">
+                    <div class="achievement-card">
+                        <div class="icon">
+                            <img alt="Trophy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDU8pNY7EIkHCS0sTIHoXC2LiLWTRFhW5yMXsUIPkSNo-1ioJRoKGvJNo7eXaSnjbRg9dlsf2BJRlo4RmH9ZEAfDBC9wAteA9oncvvYKpqoyeLRQq5RD3iczWqFV8oH4Qb86X8kNa-wOC3QKEdtUqSVOtKHeWeGiLCnvMz6efbENHt2dGSQY6TjTmqc2ZQHlwf9_EobxzcRAfz7xGZ3wcbvSxvV7A4Kl57YHQQDyuJhDGEonpG2yWrHPQ" loading="lazy" />
+                        </div>
+                        <h3>Juara 1 OSN</h3>
+                        <p class="sub">Tingkat Provinsi</p>
+                        <span class="year">2023</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="achievement-card">
+                        <div class="icon">
+                            <img alt="Trophy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHtXhL0ZkWHZaYtFcqcCF8WnqIqcmwn0EwkcPqyvPJdJcxI7nVtNu9QT6IXWSWbzv5Tl9LnMeC0Ooxd2qB2LV-XRq4kAUYS7f0XsNeRHnam0YG1HEQPCrR_uY_EDcPbBytYKjjtRNRdnHfnW3ZkLlmn2Nf0OHMj-Y8CJGcs05UmltLdVq1xaE-fA6tEkGLnuT29mRzBzerWzKiJWLs1g_ANq0XA8TCNyKuiMvuwc91ChQYFaSsHWFUtw" loading="lazy" />
+                        </div>
+                        <h3>Emas Robotika</h3>
+                        <p class="sub">Tingkat Nasional</p>
+                        <span class="year">2023</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="achievement-card">
+                        <div class="icon">
+                            <img alt="Trophy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmEuUjKEoSswWtj8m7fna9l2ZmAsU3jdyUo4XZiRcFaG-gonDzkcD88qyRzirUFW9lEoVxWt_OAl8GzIlZYQzcw3vohGWsW3voAB-VRlizBh1R6pXL0-ulNi_VienXHqumtuq6eZI7jtdE83ZCHwLuiIa9V1aGVZvjz3hpbuppd40plq-K8TLUTWLgHh88La_e09-ZC8_rBqVThFPRKqYdIqEOW59cFThwrZpdMssjDIcGNbZemf8GTw" loading="lazy" />
+                        </div>
+                        <h3>Juara Umum HW</h3>
+                        <p class="sub">Kabupaten Sidoarjo</p>
+                        <span class="year">2022</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="achievement-card">
+                        <div class="icon">
+                            <img alt="Trophy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCPI25snVGLhuK8hZue8YaU8LB6pd6f49Ag20gFwNFTRIuBEXZPHcZ6baOKcCktPewXWSkIGNPGx-6y1RS1ldBXh2joClWlSXeenIOSs2iRfuRwVYFyGkUpiMCxuGfdpeS15WeKIt87V9mO8yTrIxXWJu4UUr-GTA-2m33o2BQempXv9PcUTKQYOua7eIUhISkAZpIJa5bv6xFFXjPoFb9xQM6XNRMMlDEVDkbCcHV1rV-4LHs99ttrlw" loading="lazy" />
+                        </div>
+                        <h3>The Best School</h3>
+                        <p class="sub">Muhammadiyah Awards</p>
+                        <span class="year">2023</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 11. TESTIMONIALS -->
+    <!-- ============================================================ -->
+    <section class="py-5 bg-white overflow-hidden">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Apa Kata Mereka?</h2>
+                <p class="text-on-surface-variant">Testimoni tulus dari mereka yang telah menjadi bagian dari keluarga besar kami.</p>
+            </div>
+            <div class="d-flex gap-3 gap-md-4 overflow-x-auto pb-4 hide-scrollbar" id="testimonial-slider" style="scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;">
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <blockquote>"Lingkungan belajar di SMPM 6 Krian sangat suportif. Guru-gurunya tidak hanya mengajar tapi juga membimbing kami dengan sabar. Saya merasa sangat berkembang di sini."</blockquote>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar">
+                            <img alt="Student" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtfbB36Te3EgV8sRo6HnytxLGWkW8xXBXKTy9uBztawloyWR5Od7r8jUPN8SALCzbEFG_K2gxRgVNqPF1CWqtjwWUFG-QtGIKVngfmBwk5dxyUifrF8aAVLbh8HQYpsBPG1WiSKJmqo1XlJg7NdgQa42AzeTOE2QclnwjThoinPNYBkACWFTJi3lqUgu8kFfqBddlQj352FSs42YYxZ32bbhyDzCjWR23VI1yweIRuAACXvRl_v_Xlyw" loading="lazy" />
+                        </div>
+                        <div>
+                            <p class="fw-bold" style="margin-bottom: 0;">Bunga Lestari</p>
+                            <p class="text-on-surface-variant" style="font-size: 0.875rem; margin-bottom: 0;">Siswa Kelas 9</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <blockquote>"Sebagai alumni, saya merasa bekal karakter dan kedisiplinan yang diajarkan di sekolah ini sangat membantu saya dalam menempuh jenjang pendidikan yang lebih tinggi."</blockquote>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar">
+                            <img alt="Alumni" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk9e5SRqtGvFPwpta96kWR8W1UGq_EdUs4n9Ou7zyUy4Jyy2VMTA0nUMkbCR6Yqkm05N9wvILtDXZSeSDDodIAwaeVJWwIeRh7JUN3DN-2YfTI2qpEWW0QZ-QgdXHRsFyEHJkPuIJXBOzCTzeht3lWpIsjWrLIqEYMJNwQMZN3DfCvRrgooNmUFekAIUWjblf8Xl2VmY2lbp9cjKBdA0SytMU7k6rvvfFZtXOZl4N5UTw0mvDcCFluww" loading="lazy" />
+                        </div>
+                        <div>
+                            <p class="fw-bold" style="margin-bottom: 0;">Rizky Ramadhan</p>
+                            <p class="text-on-surface-variant" style="font-size: 0.875rem; margin-bottom: 0;">Alumni / Mahasiswa ITS</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                        <span class="material-symbols-outlined">star</span>
+                    </div>
+                    <blockquote>"Fasilitas digital yang lengkap membuat anak saya lebih semangat belajar. Saya juga merasa tenang karena pengawasan dan pembinaan akhlak di sini sangat baik."</blockquote>
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="avatar">
+                            <img alt="Parent" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRfJ-s_-wyPI4M2cQLe4jmf3oi8XPWODRtOtt-x09T2VnEtM_6FDxxbuwnhzQ23Y3AJjJ8YEtnv8e0KtyIhLQJd2dsxaIorpf_bKisfS42ARKghFYAt557wLuo0IM57A8qZLVS2LC6iK0d5O_OX1MIaL0i0JrxBLnK6Vws47sH28oB6M-V7Dbz9tou4dhlNomVrS3Zi2fIX14qG99-ItRmoGaSe0Q-wuj5AuRkIGy0cbR2seBFebsRCQ" loading="lazy" />
+                        </div>
+                        <div>
+                            <p class="fw-bold" style="margin-bottom: 0;">Ibu Siti Aminah</p>
+                            <p class="text-on-surface-variant" style="font-size: 0.875rem; margin-bottom: 0;">Wali Murid</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 12. ADMISSIONS (PPDB) -->
+    <!-- ============================================================ -->
+    <section class="py-5" style="background-color: var(--surface-container-high);">
+        <div class="container position-relative">
+            <div class="ppdb-card">
+                <div class="blur-bg"></div>
+                <div class="row align-items-center g-4 g-md-5 position-relative" style="z-index: 2;">
+                    <div class="col-lg-7">
+                        <h2>Penerimaan Peserta Didik Baru (PPDB) 2024/2025</h2>
+                        <p class="ppdb-text">Jadilah bagian dari generasi berkemajuan. Pendaftaran kini dibuka untuk jalur Prestasi, Reguler, dan Beasiswa. Kuota terbatas!</p>
+                        <div class="row g-3 g-md-4 mb-4">
+                            <div class="col-sm-6">
+                                <div class="d-flex gap-3 align-items-start">
+                                    <span class="material-symbols-outlined" style="color: var(--secondary-container);">check_circle</span>
+                                    <div>
+                                        <h5 class="fw-bold" style="font-size: 0.875rem;">Pendaftaran Online</h5>
+                                        <p style="color: var(--primary-fixed-dim); font-size: 0.875rem;">Mudah &amp; Cepat via Website</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="d-flex gap-3 align-items-start">
+                                    <span class="material-symbols-outlined" style="color: var(--secondary-container);">check_circle</span>
+                                    <div>
+                                        <h5 class="fw-bold" style="font-size: 0.875rem;">Potongan Biaya</h5>
+                                        <p style="color: var(--primary-fixed-dim); font-size: 0.875rem;">Khusus Alumni SD Muhammadiyah</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn-white">Apply Now / Daftar Online</button>
+                    </div>
+                    <div class="col-lg-5">
+                        <div class="bg-white bg-opacity-10 backdrop-blur-md p-4 p-md-5 rounded-2xl border border-white border-opacity-25">
+                            <h4 class="text-center fw-bold mb-4" style="font-size: 1.125rem;">Jadwal PPDB</h4>
+                            <ul class="list-unstyled">
+                                <li class="d-flex justify-content-between border-bottom border-white border-opacity-10 pb-2 mb-2">
+                                    <span>Gelombang 1</span>
+                                    <span class="fw-bold">Jan - Maret 2024</span>
+                                </li>
+                                <li class="d-flex justify-content-between border-bottom border-white border-opacity-10 pb-2 mb-2">
+                                    <span>Gelombang 2</span>
+                                    <span class="fw-bold">April - Juni 2024</span>
+                                </li>
+                                <li class="d-flex justify-content-between pb-2">
+                                    <span>Tes Masuk</span>
+                                    <span class="fw-bold">Setiap Hari Sabtu</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 13. CONTACT SECTION -->
+    <!-- ============================================================ -->
+    <section class="py-5 bg-white">
+        <div class="container">
+            <div class="row g-4 g-md-5">
+                <div class="col-lg-6">
+                    <h2 class="section-title text-start">Hubungi Kami</h2>
+                    <p class="text-on-surface-variant mb-4">Punya pertanyaan? Kami siap membantu memberikan informasi yang Anda butuhkan.</p>
+                    
+                    <div class="d-flex flex-column gap-4">
+                        <div class="d-flex gap-3">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined" style="font-size: 1.5rem;">location_on</span>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold" style="font-size: 0.875rem;">Alamat Sekolah</h5>
+                                <p class="text-on-surface-variant" style="font-size: 0.875rem; margin-bottom: 0;">Jl. Raya Krian No. 06, Krian, Sidoarjo, Jawa Timur 61262</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined" style="font-size: 1.5rem;">call</span>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold" style="font-size: 0.875rem;">Telepon / WhatsApp</h5>
+                                <p class="text-on-surface-variant" style="font-size: 0.875rem; margin-bottom: 0;">(031) 8971234 / +62 812-3456-7890</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3">
+                            <div class="contact-icon">
+                                <span class="material-symbols-outlined" style="font-size: 1.5rem;">mail</span>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold" style="font-size: 0.875rem;">Email Resmi</h5>
+                                <p class="text-on-surface-variant" style="font-size: 0.875rem; margin-bottom: 0;">info@smpm6krian.sch.id</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 mt-md-5">
+                        <div class="rounded-2xl overflow-hidden border" style="height: 200px; filter: grayscale(1); transition: filter 0.5s ease; border-color: var(--outline-variant);">
+                            <div class="w-100 h-100 bg-cover" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDqhqoTLyUmPWksnTvdNSwJA4mSvfEGBqDE34aCwC8tVvl3e_10PRYk0d7vPPxxaYg8fF98QPiCo5NdYzgXq_-3BiZYuUVKLJLYF60kkg1jf3xCz-l_yXcBuhwX0T1-yiX-aTdZ-gtLrUbfGcNmTQrbzIy2OibTOdZOl7QpCmPty9OrAdawnImrGy8N0XW-Cy_lAcujtindGAr1QUFDEmaAXcQN3lcT2vw5ujC-yXDQ7cDuh8qcu6dwZw');"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6">
+                    <div class="contact-form">
+                        <h3 class="fw-bold" style="font-size: 1.25rem; margin-bottom: 1.5rem;">Kirim Pesan</h3>
+                        <form>
+                            <div class="row g-3 g-md-4">
+                                <div class="col-sm-6">
+                                    <label class="form-label">Nama Lengkap</label>
+                                    <input class="form-control" placeholder="John Doe" type="text" />
+                                </div>
+                                <div class="col-sm-6">
+                                    <label class="form-label">Alamat Email</label>
+                                    <input class="form-control" placeholder="john@email.com" type="email" />
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                <label class="form-label">Subjek</label>
+                                <input class="form-control" placeholder="Informasi PPDB" type="text" />
+                            </div>
+                            <div class="mt-3">
+                                <label class="form-label">Pesan Anda</label>
+                                <textarea class="form-control" placeholder="Tulis pesan Anda di sini..." rows="4"></textarea>
+                            </div>
+                            <button class="btn btn-primary-custom w-100 mt-4 py-3 rounded-xl fw-bold">Kirim Pesan Sekarang</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- 14. FOOTER -->
+    <!-- ============================================================ -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4 g-md-5">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="brand">SMP Muhammadiyah 6 Krian</div>
+                    <p class="mt-3" style="font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.7);">
+                        Pendidikan Menengah Pertama yang berfokus pada keseimbangan akademik, teknologi, dan akhlakul karimah.
+                    </p>
+                    <div class="d-flex gap-3 mt-3">
+                        <a class="social-link" href="#"><span class="material-symbols-outlined" style="font-size: 1.25rem;">public</span></a>
+                        <a class="social-link" href="#"><span class="material-symbols-outlined" style="font-size: 1.25rem;">share</span></a>
+                        <a class="social-link" href="#"><span class="material-symbols-outlined" style="font-size: 1.25rem;">video_library</span></a>
+                    </div>
+                </div>
+                
+                <div class="col-sm-6 col-lg-3">
+                    <h4>Tautan Cepat</h4>
+                    <div class="d-flex flex-column">
+                        <a class="footer-link" href="#">Visi Misi</a>
+                        <a class="footer-link" href="#">Kurikulum</a>
+                        <a class="footer-link" href="#">E-Learning</a>
+                        <a class="footer-link" href="#">Alumni</a>
+                    </div>
+                </div>
+                
+                <div class="col-sm-6 col-lg-3">
+                    <h4>Layanan</h4>
+                    <div class="d-flex flex-column">
+                        <a class="footer-link" href="#">PPDB Online</a>
+                        <a class="footer-link" href="#">Karir</a>
+                        <a class="footer-link" href="#">Kontak</a>
+                        <a class="footer-link" href="#">Privacy Policy</a>
+                    </div>
+                </div>
+                
+                <div class="col-sm-6 col-lg-3">
+                    <h4>Newsletter</h4>
+                    <p style="font-size: 0.875rem; color: rgba(255,255,255,0.7);">Dapatkan info terbaru seputar kegiatan sekolah.</p>
+                    <div class="d-flex gap-2">
+                        <input class="newsletter-input" placeholder="Email Anda" type="email" />
+                        <button class="btn-send">
+                            <span class="material-symbols-outlined" style="font-size: 1.25rem;">send</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2024 SMP Muhammadiyah 6 Krian. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- BOOTSTRAP 5 JS -->
+    <!-- ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- CUSTOM JS -->
+    <!-- ============================================================ -->
+    <script>
+        // ===== NAVBAR SCROLL EFFECT =====
+        window.addEventListener('scroll', function() {
+            var nav = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // ===== HERO SLIDER =====
+        var slides = document.querySelectorAll('.hero-slide');
+        var dots = document.querySelectorAll('.pagination-dot');
+        var prevBtn = document.getElementById('prev-btn');
+        var nextBtn = document.getElementById('next-btn');
+        var currentSlide = 0;
+        var sliderInterval;
+        var intervalTime = 8000;
+
+        function showSlide(index) {
+            for (var i = 0; i < slides.length; i++) {
+                slides[i].classList.remove('active');
+                dots[i].classList.remove('active');
+                dots[i].style.width = '12px';
+            }
+            slides[index].classList.add('active');
+            dots[index].classList.add('active');
+            dots[index].style.width = '32px';
+            currentSlide = index;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            showSlide(currentSlide);
+        }
+
+        function startSlider() {
+            sliderInterval = setInterval(nextSlide, intervalTime);
+        }
+
+        function stopSlider() {
+            clearInterval(sliderInterval);
+        }
+
+        if (dots.length > 0) {
+            dots[0].style.width = '32px';
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', function() {
+                nextSlide();
+                stopSlider();
+                startSlider();
+            });
+        }
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', function() {
+                prevSlide();
+                stopSlider();
+                startSlider();
+            });
+        }
+
+        for (var i = 0; i < dots.length; i++) {
+            (function(index) {
+                dots[index].addEventListener('click', function() {
+                    showSlide(index);
+                    stopSlider();
+                    startSlider();
+                });
+            })(i);
+        }
+
+        var heroSlider = document.getElementById('hero-slider');
+        if (heroSlider) {
+            heroSlider.addEventListener('mouseenter', stopSlider);
+            heroSlider.addEventListener('mouseleave', startSlider);
+        }
+
+        setTimeout(startSlider, 2000);
+
+        // ===== TESTIMONIAL SLIDER DRAG =====
+        var testimonialSlider = document.getElementById('testimonial-slider');
+        var isDown = false;
+        var startX;
+        var scrollLeft;
+
+        if (testimonialSlider) {
+            testimonialSlider.addEventListener('mousedown', function(e) {
+                isDown = true;
+                startX = e.pageX - testimonialSlider.offsetLeft;
+                scrollLeft = testimonialSlider.scrollLeft;
+            });
+
+            testimonialSlider.addEventListener('mouseleave', function() {
+                isDown = false;
+            });
+
+            testimonialSlider.addEventListener('mouseup', function() {
+                isDown = false;
+            });
+
+            testimonialSlider.addEventListener('mousemove', function(e) {
+                if (!isDown) return;
+                e.preventDefault();
+                var x = e.pageX - testimonialSlider.offsetLeft;
+                var walk = (x - startX) * 2;
+                testimonialSlider.scrollLeft = scrollLeft - walk;
+            });
+
+            testimonialSlider.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].pageX - testimonialSlider.offsetLeft;
+                scrollLeft = testimonialSlider.scrollLeft;
+                isDown = true;
+            }, { passive: true });
+
+            testimonialSlider.addEventListener('touchmove', function(e) {
+                if (!isDown) return;
+                var x = e.touches[0].pageX - testimonialSlider.offsetLeft;
+                var walk = (x - startX) * 2;
+                testimonialSlider.scrollLeft = scrollLeft - walk;
+            }, { passive: true });
+
+            testimonialSlider.addEventListener('touchend', function() {
+                isDown = false;
+            }, { passive: true });
+        }
+    </script>
+</body>
+</html>
+```
